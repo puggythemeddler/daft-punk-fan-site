@@ -186,6 +186,19 @@ figcaption { padding: .6rem .85rem; font-size: .8125rem; color: var(--muted); }
 .track-info { display: grid; }
 .track-play { color: var(--accent); padding: .15rem .35rem; }
 
+.connections { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 1.4rem 2.4rem; }
+.connections h2 { font-size: clamp(2.75rem, 5vw, 5rem); }
+.connections-intro label { display: block; margin-block: 1.15rem .35rem; font-weight: 700; }
+.connections-intro select { width: min(100%, 18rem); padding: .65rem .8rem; color: var(--ink); background: var(--panel); border: 1px solid var(--muted); font: inherit; }
+.connection-result { background: var(--panel); padding: clamp(1rem, 3vw, 2rem); }
+.connection-result h3 { font-size: clamp(1.65rem, 3vw, 2.75rem); }
+.connection-result h3 + p { margin-top: .65rem; }
+.connection-records { margin-top: 1.2rem; padding: 0; list-style: none; }
+.connection-records li { display: grid; grid-template-columns: 4ch minmax(0, 1fr); gap: 1rem; padding-block: .7rem; }
+.connection-records time { color: var(--accent); font-weight: 750; }
+.connection-records h4 { margin: 0; line-height: 1.3; }
+.connection-records a { display: inline-block; margin-top: .25rem; font-size: .875rem; }
+
 .archive-index { margin-top: 1.3rem; gap: .65rem 1.4rem; }
 .archive-topic { margin-top: 2.5rem; scroll-margin-top: 1.25rem; }
 .archive-topic h3 { font-size: clamp(1.8rem, 4vw, 3rem); }
@@ -213,7 +226,7 @@ figcaption { padding: .6rem .85rem; font-size: .8125rem; color: var(--muted); }
 @media (max-width: 58rem) {
   .era { grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 1.35fr); }
   .era-links { grid-column: 3; }
-  .playlist { grid-template-columns: 1fr; }
+  .playlist, .connections { grid-template-columns: 1fr; }
   .playlist-intro p { max-width: none; }
 }
 

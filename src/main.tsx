@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { albums, allPlaylistTracks, currentTracks, galleryPhotos, listeningNotes, milestones, photoSource, tracks } from './catalog'
 import { deepArchive } from './deepArchive'
 import { AlbumPage } from './AlbumPage'
+import { Connections } from './Connections'
 import './style.css'
 
 const sections = [
@@ -291,6 +292,7 @@ function DeepArchive() {
     <section id="deep-archive" className="section deep-archive" aria-labelledby="deep-archive-title">
       <h2 id="deep-archive-title">History &amp; credits</h2>
       <nav className="archive-index" aria-label="History and credits topics">
+        <a href="#connections">Browse collaborator connections</a>
         {deepArchive.map(({ id, title }) => <a key={id} href={'#' + id}>{title}</a>)}
       </nav>
       {deepArchive.map(({ id, title, entries }) => (
@@ -321,6 +323,7 @@ function ArchiveHome() {
         <Milestones />
         <Gallery />
         <Playlist />
+        <Connections />
         <DeepArchive />
         <section id="about" className="section about" aria-labelledby="about-title">
           <h2 id="about-title">The 2019 edition</h2>
