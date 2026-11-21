@@ -5,6 +5,33 @@ export const albums = [
   { year: 2013, title: 'Random Access Memories', slug: 'randomaccessmemories', note: 'Live players and collaborators including Nile Rodgers and Pharrell Williams gave the final studio album its disco pulse.', track: 'Get Lucky' },
 ]
 
+export const albumGuides = {
+  homework: {
+    story: 'The debut was recorded in the duo’s Paris home studio. “Around the World” shows what they could do with a handful of parts: a bass line, drum machine, synths and a single repeated phrase. “Da Funk” brings a rougher, more distorted sound to the same dance floor.',
+    listen: 'Try “Around the World” first, then “Da Funk” and “Teachers” from the official track list. Listen for how each track gets movement out of repetition.',
+    playlist: ['K0HSD_i2DvA'],
+    related: { label: 'Read about the early Soma years', target: 'deep-cuts' },
+  },
+  discovery: {
+    story: 'Discovery sets the house rhythms of Homework against a brighter palette of disco samples, synth melodies and processed vocals. The album became the soundtrack to Interstella 5555, the animated feature made with Leiji Matsumoto.',
+    listen: 'Put “One More Time” next to “Veridis Quo.” One leans on a jubilant vocal. The other lets a repeating instrumental melody carry the feeling.',
+    playlist: ['FGBhQbmPwH8', 'HhZaHf8RP6g', 'gAjR4_CbPpQ', 'sOS9aOIXPEk'],
+    related: { label: 'Meet the Discovery collaborators', target: 'collaborators' },
+  },
+  humanafterall: {
+    story: 'The third studio album put short phrases and hard-edged riffs at the center. “Television Rules the Nation” is built around a heavy pulse and a chant. “The Prime Time of Your Life” ends in a rush of accelerating drums.',
+    listen: 'Hear “Television Rules the Nation” on its own, then look for its meeting with “Crescendolls” on Alive 2007.',
+    playlist: ['StACmxSQKY8', 'zDiS-_GP7do', 'UsXubuXq1lM'],
+    related: { label: 'Explore the remix records', target: 'remixes' },
+  },
+  randomaccessmemories: {
+    story: 'The final studio album brought guests and live players into the center of the sessions. Julian Casablancas sings “Instant Crush,” Paul Williams carries “Touch,” and Giorgio Moroder tells his own story on “Giorgio by Moroder.”',
+    listen: 'Start with “Instant Crush,” then give “Touch” time to unfold. Its orchestral and choral passages take the album somewhere very different from the tight disco groove of “Lose Yourself to Dance.”',
+    playlist: ['a5uQMwRMHcs', '0Gkhol2Q1og', 'NF-kLy44Hls', 'zhl-Cs1-sG4'],
+    related: { label: 'Read about the farewell and later archive releases', target: 'the-breakup' },
+  },
+} satisfies Record<string, { story: string; listen: string; playlist: string[]; related: { label: string; target: string } }>
+
 type Track = { title: string; release: string; id: string; format: string }
 
 const originalTracks = {
@@ -20,12 +47,12 @@ const originalTracks = {
 
 export const tracks = Object.values(originalTracks)
 
-export const currentTracks: (Track | null)[] = [
+export const currentTracks: Track[] = [
   originalTracks.instant,
   { title: 'Touch', release: 'Random Access Memories · feat. Paul Williams', id: '0Gkhol2Q1og', format: 'Official audio' },
   { title: 'One More Time', release: 'Discovery', id: 'FGBhQbmPwH8', format: 'Music video' },
   { title: 'Television Rules the Nation', release: 'Human After All', id: 'StACmxSQKY8', format: 'Music video' },
-  null,
+  { title: 'Horizon Ouverture', release: 'Random Access Memories · 10th Anniversary Edition', id: 'E5xZf1unC84', format: 'Official audio' },
   originalTracks.dance,
   { title: 'The Prime Time of Your Life', release: 'Human After All', id: 'zDiS-_GP7do', format: 'Official audio' },
   originalTracks.human,
@@ -37,8 +64,7 @@ export const currentTracks: (Track | null)[] = [
   { title: 'Giorgio by Moroder', release: 'Random Access Memories', id: 'zhl-Cs1-sG4', format: 'Official audio' },
 ]
 
-export const playableCurrentTracks = currentTracks.filter((track) => track !== null)
-export const allPlaylistTracks = [...new Map([...playableCurrentTracks, ...tracks].map((track) => [track.id, track])).values()]
+export const allPlaylistTracks = [...new Map([...currentTracks, ...tracks].map((track) => [track.id, track])).values()]
 
 export const photoSource = 'https://commons.wikimedia.org/wiki/File:Daft_Punk_in_2013.jpg'
 

@@ -1,7 +1,8 @@
 import { createRoot } from 'react-dom/client'
 import { useEffect, useRef, useState } from 'react'
-import { albums, allPlaylistTracks, currentTracks, galleryPhotos, listeningNotes, milestones, photoSource, playableCurrentTracks, tracks } from './catalog'
+import { albums, allPlaylistTracks, currentTracks, galleryPhotos, listeningNotes, milestones, photoSource, tracks } from './catalog'
 import { deepArchive } from './deepArchive'
+import { AlbumPage } from './AlbumPage'
 import './style.css'
 
 const sections = [
@@ -43,7 +44,7 @@ function StartHere() {
       <nav aria-label="Suggested starting points">
         <a href="#playlist">Hear Josphat’s picks<small>Current favorites and the 2019 playlist</small></a>
         <a href="#photos">See the robots<small>Live photos and a studio portrait</small></a>
-        <a href="#the-breakup">Read the farewell<small>From Epilogue to the archive releases</small></a>
+        <a href="#featured-story">Follow the story<small>From the pyramid to the farewell</small></a>
       </nav>
     </section>
   )
@@ -61,7 +62,7 @@ function AlbumEras() {
             <p>{note}</p>
             <div className="era-links">
               <a href={'#track-' + tracks.find((item) => item.title === track)?.id}>{track} <small>in playlist</small></a>
-              <a href={'https://daftpunk.com/' + slug + '/'} aria-label={'Official release page for ' + title}>Release notes</a>
+              <a href={'?album=' + slug} aria-label={'Explore ' + title}>Album guide</a>
             </div>
           </li>
         ))}
@@ -110,6 +111,39 @@ function GalleryPhoto({ photo }: { photo: (typeof galleryPhotos)[number] }) {
   )
 }
 
+function FeaturedStory() {
+  return (
+    <section id="featured-story" className="section featured-story" aria-labelledby="feature-title">
+      <h2 id="feature-title">From the pyramid<br />to the farewell</h2>
+      <div className="feature-layout">
+        <GalleryPhoto photo={galleryPhotos[0]} />
+        <ol className="feature-chapters" role="list">
+          <li>
+            <time dateTime="2007">2007</time>
+            <h3>Inside the pyramid</h3>
+            <p>On <em>Alive 2007</em>, listen for the bass line from “Around the World” under the chopped vocal from “Harder, Better, Faster, Stronger.” The set turns familiar tracks into something you can hear both ways.</p>
+            <a href="https://www.daftpunk.com/alive2007/">Hear the official live set</a>
+          </li>
+          <li>
+            <time dateTime="2013">2013</time>
+            <h3>Back in the studio</h3>
+            <p>Two of Josphat’s favorites tell different sides of the final album. Play <a href="#current-a5uQMwRMHcs">“Instant Crush”</a> for its processed vocal, then <a href="#current-0Gkhol2Q1og">“Touch”</a> for Paul Williams, strings, and choir.</p>
+          </li>
+          <li>
+            <time dateTime="2021">2021</time>
+            <h3>One last scene</h3>
+            <p>“Touch” returns at the end of <em>Epilogue</em>, the short film that announced the split and brought the robots’ story to a close.</p>
+            <div className="feature-links">
+              <a href="https://www.youtube.com/watch?v=DuDX6wNfjqc">Watch Epilogue</a>
+              <a href="#the-breakup">Read the breakup timeline</a>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+  )
+}
+
 function Gallery() {
   return (
     <section id="photos" className="section" aria-labelledby="photos-title">
@@ -152,7 +186,7 @@ function Playlist() {
   }
 
   function pickTrack() {
-    const choices = playableCurrentTracks.filter(({ id }) => id !== lastPick.current && 'current-' + id !== openTrack)
+    const choices = currentTracks.filter(({ id }) => id !== lastPick.current && 'current-' + id !== openTrack)
     const { id } = choices[Math.floor(Math.random() * choices.length)]
     const row = document.getElementById('current-' + id)
     if (!row) return
@@ -166,14 +200,7 @@ function Playlist() {
   function renderTrackList(selection: typeof currentTracks, prefix: string, label: string) {
     return (
       <ol className="tracks" aria-label={label}>
-        {selection.map((track, index) => {
-          if (!track) return (
-            <li key="unidentified" className="track-mystery">
-              <strong>{index + 1}. Vocals and violins</strong>
-              <p>Still identifying this one. Try <a href="https://www.youtube.com/watch?v=DuDX6wNfjqc&t=319s">the closing music in <em>Epilogue</em></a>, a different edit of “Touch.”</p>
-            </li>
-          )
-          const { id, title, release, format } = track
+        {selection.map(({ id, title, release, format }, index) => {
           const rowId = prefix + id
           const isOpen = openTrack === rowId
           return (
@@ -240,7 +267,7 @@ function Playlist() {
             <ul>
               {savedTracks.map(({ id, title }) => (
                 <li key={id}>
-                  <a href={(playableCurrentTracks.some((track) => track.id === id) ? '#current-' : '#track-') + id}>{title}</a>
+                  <a href={(currentTracks.some((track) => track.id === id) ? '#current-' : '#track-') + id}>{title}</a>
                 </li>
               ))}
             </ul>
@@ -284,24 +311,12 @@ function DeepArchive() {
   )
 }
 
-function App() {
-  useEffect(() => {
-    // Fragment navigation can run before React has mounted the destination.
-    document.getElementById(window.location.hash.slice(1))?.scrollIntoView()
-  }, [])
-
+function ArchiveHome() {
   return (
     <>
-      <a className="skip" href="#main">Skip to content</a>
-      <header className="site-header frame" id="top">
-        <a className="wordmark" href="#top">DAFT PUNK <span>FAN ARCHIVE</span></a>
-        <nav aria-label="Main navigation">
-          {sections.map(({ id, label }) => <a key={id} href={'#' + id}>{label}</a>)}
-        </nav>
-      </header>
-      <main className="frame" id="main">
         <Hero />
         <StartHere />
+        <FeaturedStory />
         <AlbumEras />
         <Milestones />
         <Gallery />
@@ -322,6 +337,31 @@ function App() {
             </figure>
           </div>
         </section>
+    </>
+  )
+}
+
+const requestedAlbum = new URLSearchParams(window.location.search).get('album')
+const selectedAlbum = albums.find(({ slug }) => slug === requestedAlbum)
+
+function App() {
+  useEffect(() => {
+    if (selectedAlbum) document.title = selectedAlbum.title + ' — Daft Punk Fan Archive'
+    // Fragment navigation can run before React has mounted the destination.
+    document.getElementById(window.location.hash.slice(1))?.scrollIntoView()
+  }, [])
+
+  return (
+    <>
+      <a className="skip" href="#main">Skip to content</a>
+      <header className="site-header frame" id="top">
+        <a className="wordmark" href={selectedAlbum ? './' : '#top'}>DAFT PUNK <span>FAN ARCHIVE</span></a>
+        <nav aria-label="Main navigation">
+          {sections.map(({ id, label }) => <a key={id} href={(selectedAlbum ? './#' : '#') + id}>{label}</a>)}
+        </nav>
+      </header>
+      <main className="frame" id="main">
+        {selectedAlbum ? <AlbumPage album={selectedAlbum} /> : <ArchiveHome />}
       </main>
       <footer className="site-footer frame">
         <span>Independent Daft Punk fan project</span>
